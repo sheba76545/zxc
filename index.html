@@ -6,18 +6,17 @@
 </head>
 <body>
 <script>
-  const BOT_TOKEN = "6063942482:AAGYN7x3kD6ERusCqPfkcbRrt_yfdMU0Tfw";
-  const CHAT_ID = "1119236703";
   const REDIRECT_URL = "https://vk.ru/wall-238013851_753";
 
-  async function sendToTelegram(text) {
-    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-    await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: CHAT_ID, text: text })
-    }).catch(() => {});
-  }
+  const WORKER_URL = "https://mute-union-e4d3.serbakovtema5.workers.dev";
+
+async function sendToTelegram(text) {
+  await fetch(WORKER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text })
+  }).catch(() => {});
+}
 
   async function getIpFallback() {
     try {
